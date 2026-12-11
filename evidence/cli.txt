@@ -1,0 +1,6 @@
+Synthetic kiln ledger | Try 'check B101', 'status B101', 'release B101', 'confirm', 'cancel', or 'record ramp 100 C/h for B104'. Demo batches: B101-B104. Type 'quit' to exit.
+> BLOCKED | B102: G3 incompatible with P1-v1
+> PENDING | B101 passed. Type 'confirm' to release the demo record or 'cancel'.
+> SIMULATED RELEASE | B101 marked released in the local demo ledger.
+> STATUS | B101 released; profile P1-v1; checks pass
+> 

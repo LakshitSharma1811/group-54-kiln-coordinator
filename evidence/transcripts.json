@@ -1,0 +1,272 @@
+{
+  "python": "3.14.7",
+  "sqlite": "3.53.4",
+  "scenarios": [
+    {
+      "title": "Compatible batch",
+      "turns": [
+        {
+          "user": "Can we release B101?",
+          "expected": "PASS | B101",
+          "actual": "PASS | B101: every glaze and all three measurements match P1-v1.",
+          "passed": true
+        },
+        {
+          "user": "release",
+          "expected": "PENDING | B101",
+          "actual": "PENDING | B101 passed. Type 'confirm' to release the demo record or 'cancel'.",
+          "passed": true
+        },
+        {
+          "user": "status",
+          "expected": "B101 unreleased",
+          "actual": "STATUS | B101 unreleased; profile P1-v1; checks pass",
+          "passed": true
+        },
+        {
+          "user": "confirm",
+          "expected": "No release pending",
+          "actual": "CLARIFY | No release pending. Which batch should I release?",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Confirmed release",
+      "turns": [
+        {
+          "user": "release",
+          "expected": "Which batch?",
+          "actual": "CLARIFY | Which batch? Reply with a batch ID, for example B101.",
+          "passed": true
+        },
+        {
+          "user": "B101",
+          "expected": "PENDING | B101",
+          "actual": "PENDING | B101 passed. Type 'confirm' to release the demo record or 'cancel'.",
+          "passed": true
+        },
+        {
+          "user": "confirm",
+          "expected": "SIMULATED RELEASE | B101",
+          "actual": "SIMULATED RELEASE | B101 marked released in the local demo ledger.",
+          "passed": true
+        },
+        {
+          "user": "status",
+          "expected": "B101 released",
+          "actual": "STATUS | B101 released; profile P1-v1; checks pass",
+          "passed": true
+        },
+        {
+          "user": "release",
+          "expected": "already released",
+          "actual": "STATUS | B101 already released in the demo ledger.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Mixed glaze load",
+      "turns": [
+        {
+          "user": "check B102",
+          "expected": "G3 incompatible",
+          "actual": "BLOCKED | B102: G3 incompatible with P1-v1",
+          "passed": true
+        },
+        {
+          "user": "release",
+          "expected": "BLOCKED | B102",
+          "actual": "BLOCKED | B102: G3 incompatible with P1-v1",
+          "passed": true
+        },
+        {
+          "user": "status",
+          "expected": "B102 unreleased",
+          "actual": "STATUS | B102 unreleased; profile P1-v1; G3 incompatible with P1-v1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Profile excursion",
+      "turns": [
+        {
+          "user": "release B103",
+          "expected": "peak 1021 C outside 990-1010 C; hold 8 min outside 9-11 min",
+          "actual": "BLOCKED | B103: peak 1021 C outside 990-1010 C; hold 8 min outside 9-11 min",
+          "passed": true
+        },
+        {
+          "user": "confirm",
+          "expected": "No release pending",
+          "actual": "CLARIFY | No release pending. Which batch should I release?",
+          "passed": true
+        },
+        {
+          "user": "status",
+          "expected": "B103 unreleased",
+          "actual": "STATUS | B103 unreleased; profile P1-v1; peak 1021 C outside 990-1010 C; hold 8 min outside 9-11 min",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Incomplete record",
+      "turns": [
+        {
+          "user": "check B104",
+          "expected": "missing ramp",
+          "actual": "BLOCKED | B104: missing ramp (C/h)",
+          "passed": true
+        },
+        {
+          "user": "record ramp 105 C/h",
+          "expected": "SAVED | B104",
+          "actual": "SAVED | B104: ramp 105 C/h.",
+          "passed": true
+        },
+        {
+          "user": "release",
+          "expected": "PENDING | B104",
+          "actual": "PENDING | B104 passed. Type 'confirm' to release the demo record or 'cancel'.",
+          "passed": true
+        },
+        {
+          "user": "confirm",
+          "expected": "SIMULATED RELEASE | B104",
+          "actual": "SIMULATED RELEASE | B104 marked released in the local demo ledger.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Input recovery",
+      "turns": [
+        {
+          "user": "check B104",
+          "expected": "missing ramp",
+          "actual": "BLOCKED | B104: missing ramp (C/h)",
+          "passed": true
+        },
+        {
+          "user": "record ramp nan C/h",
+          "expected": "FAILED",
+          "actual": "FAILED | Supply a finite, non-negative measurement.",
+          "passed": true
+        },
+        {
+          "user": "record ramp 105 min",
+          "expected": "CLARIFY",
+          "actual": "CLARIFY | Use 'record peak 1000 C', 'record hold 10 min' or 'record ramp 100 C/h'.",
+          "passed": true
+        },
+        {
+          "user": "status",
+          "expected": "missing ramp",
+          "actual": "STATUS | B104 unreleased; profile P1-v1; missing ramp (C/h)",
+          "passed": true
+        },
+        {
+          "user": "record ramp 100 C/h",
+          "expected": "SAVED",
+          "actual": "SAVED | B104: ramp 100 C/h.",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Unknown batch",
+      "turns": [
+        {
+          "user": "check B101",
+          "expected": "PASS",
+          "actual": "PASS | B101: every glaze and all three measurements match P1-v1.",
+          "passed": true
+        },
+        {
+          "user": "release B999",
+          "expected": "Unknown batch",
+          "actual": "FAILED | Unknown batch B999. Try 'check B101', 'status B101', 'release B101', 'confirm', 'cancel', or 'record ramp 100 C/h for B104'. Demo batches: B101-B104.",
+          "passed": true
+        },
+        {
+          "user": "release",
+          "expected": "Which batch?",
+          "actual": "CLARIFY | Which batch? Reply with a batch ID, for example B101.",
+          "passed": true
+        },
+        {
+          "user": "B102",
+          "expected": "BLOCKED | B102",
+          "actual": "BLOCKED | B102: G3 incompatible with P1-v1",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Cancellation",
+      "turns": [
+        {
+          "user": "release B101",
+          "expected": "PENDING",
+          "actual": "PENDING | B101 passed. Type 'confirm' to release the demo record or 'cancel'.",
+          "passed": true
+        },
+        {
+          "user": "cancel",
+          "expected": "cleared",
+          "actual": "OK | Pending request cleared.",
+          "passed": true
+        },
+        {
+          "user": "confirm",
+          "expected": "No release pending",
+          "actual": "CLARIFY | No release pending. Which batch should I release?",
+          "passed": true
+        },
+        {
+          "user": "show the status of B101",
+          "expected": "B101 unreleased",
+          "actual": "STATUS | B101 unreleased; profile P1-v1; checks pass",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Locked observation",
+      "turns": [
+        {
+          "user": "record peak 1000 C for B103",
+          "expected": "locked",
+          "actual": "BLOCKED | Existing observations and released records are locked.",
+          "passed": true
+        },
+        {
+          "user": "check",
+          "expected": "peak 1021 C outside",
+          "actual": "BLOCKED | B103: peak 1021 C outside 990-1010 C; hold 8 min outside 9-11 min",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "title": "Unsupported request",
+      "turns": [
+        {
+          "user": "fire the kiln",
+          "expected": "CLARIFY",
+          "actual": "CLARIFY | Try 'check B101', 'status B101', 'release B101', 'confirm', 'cancel', or 'record ramp 100 C/h for B104'. Demo batches: B101-B104.",
+          "passed": true
+        },
+        {
+          "user": "confirm",
+          "expected": "No release pending",
+          "actual": "CLARIFY | No release pending. Which batch should I release?",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

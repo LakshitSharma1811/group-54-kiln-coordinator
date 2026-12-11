@@ -1,0 +1,8 @@
+test_dialogues (tests.test_scenarios.CoordinatorTests.test_dialogues) ... ok
+test_failed_commit (tests.test_scenarios.CoordinatorTests.test_failed_commit) ... ok
+test_sessions_and_restart (tests.test_scenarios.CoordinatorTests.test_sessions_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK

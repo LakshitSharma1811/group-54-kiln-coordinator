@@ -1,0 +1,55 @@
+{
+  "_how_to_use": "Fill in every empty string, then run: python3 docs/build_report.py. Empty values print as [to be entered] in the report.",
+  "github_url": "https://github.com/LakshitSharma1811/group-54-kiln-coordinator",
+  "repository_tag": "assignment-1",
+  "stream_url": "",
+  "coordinator": "",
+  "scope_approval": "",
+  "members": [
+    {
+      "name": "Lakshit Sharma",
+      "registration": "2025AA05485",
+      "module": "Glaze and profile rules",
+      "files": "src/policy.py, src/catalog.json",
+      "demonstrated": "",
+      "challenge": "",
+      "commits": "",
+      "video": "",
+      "signed": ""
+    },
+    {
+      "name": "Daivik Padmanabhan",
+      "registration": "2025AA05838",
+      "module": "Dialogue state and clarification",
+      "files": "src/dialogue.py (turn)",
+      "demonstrated": "",
+      "challenge": "",
+      "commits": "",
+      "video": "",
+      "signed": ""
+    },
+    {
+      "name": "Gloria Thomas",
+      "registration": "2025AB05159",
+      "module": "Persistence and release transaction",
+      "files": "src/store.py, src/dialogue.py (respond)",
+      "demonstrated": "",
+      "challenge": "",
+      "commits": "",
+      "video": "",
+      "signed": ""
+    },
+    {
+      "name": "Imroz Nezami",
+      "registration": "2025AA05946",
+      "module": "CLI, integration and tests",
+      "files": "src/cli.py, tests/test_scenarios.py",
+      "demonstrated": "",
+      "challenge": "",
+      "commits": "",
+      "video": "",
+      "signed": ""
+    }
+  ],
+  "ai_disclosure": "The initial design, source code, synthetic catalogue, tests, report and documentation were generated with an AI coding assistant [CONFIRM TOOL NAME: the first draft named OpenAI Codex; the group also used Google Gemini] from the assignment brief and a request to build the Group 54 topic. Anthropic Claude (Claude Code) was then used to review the package against the brief, restructure this report into the required tables and sections, and re-run the tests. AI-generated components: src/, tests/, docs/build_report.py, README.md and the report text. Member-authored changes, where present, are identified by the commits in Table 10; modules without member commits are AI-generated as described here."
+}

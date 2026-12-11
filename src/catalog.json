@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "P1-v1": {"allowed_glazes":["G1","G2"],"peak":[990,1010],"hold":[9,11],"ramp":[95,105]}
+  },
+  "batches": {
+    "B101":{"profile":"P1-v1","glazes":["G1","G2"],"peak":1000,"hold":10,"ramp":100},
+    "B102":{"profile":"P1-v1","glazes":["G1","G3"],"peak":1000,"hold":10,"ramp":100},
+    "B103":{"profile":"P1-v1","glazes":["G1"],"peak":1021,"hold":8,"ramp":100},
+    "B104":{"profile":"P1-v1","glazes":["G2"],"peak":990,"hold":9,"ramp":null}
+  }
+}
