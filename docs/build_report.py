@@ -1,7 +1,7 @@
 """Optional report builder: pip install reportlab, fill docs/team.json, then run from any directory.
 
 Team details come from docs/team.json. Screenshots are read from evidence/screenshots/
-(setup.png, cli.png, tests.png); a labelled placeholder is drawn for any that is absent.
+(setup.png, cli.png, tests.png, store_tests.png); a labelled placeholder is drawn for any that is absent.
 """
 import json
 from pathlib import Path
@@ -223,6 +223,8 @@ line("Captured in JupyterLab on BITS Prayogshala (Python 3.12.3, SQLite 3.45.1) 
 screenshot("setup", "Figure 4. BITS Prayogshala: project unpacked in the lab workspace and repository structure.", 185)
 screenshot("cli", "Figure 5. BITS Prayogshala: application startup, blocked release of B102, pending request, confirmation and simulated release of B101.", 185)
 screenshot("tests", "Figure 6. BITS Prayogshala: unit-test run (3 tests OK) and start of the transcript export.", 185)
+page("D3  Core implementation", "Member execution evidence")
+screenshot("store_tests", "Figure 7. BITS Prayogshala (Gloria Thomas): persistence tests test_sessions_and_restart and test_failed_commit pass. Frame from evidence/gloria_thomas_store_tests.mov.", 230)
 
 # ---------------------------------------------------------------- D4
 page("D4  Tests and limitations", "Test results")
@@ -231,7 +233,7 @@ kinds = {"Compatible batch": "Positive, multi-turn", "Confirmed release": "Posit
          "Profile excursion": "Unsuccessful", "Incomplete record": "Recovery, context reuse", "Input recovery": "Negative: invalid input",
          "Unknown batch": "Negative: unknown ID", "Cancellation": "Edge: cancelled approval", "Locked observation": "Negative: refused write",
          "Unsupported request": "Negative: out of scope"}
-line(f"Environments: Python {runs['python']} with SQLite {runs['sqlite']} (local, transcripts below) and Python 3.12.3 with SQLite 3.45.1 (BITS Prayogshala, Figures 4-6); results were identical. Workload: {len(scenarios)} scripted conversations, {len(turns)} turns. Each turn has an expected response fragment; {sum(t['passed'] for t in turns)} of {len(turns)} matched. The suite runs through unittest and, independently, through the transcript exporter.", 9.5)
+line(f"Environments: Python {runs['python']} with SQLite {runs['sqlite']} (local, transcripts below) and Python 3.12.3 with SQLite 3.45.1 (BITS Prayogshala, Figures 4-7); results were identical. Workload: {len(scenarios)} scripted conversations, {len(turns)} turns. Each turn has an expected response fragment; {sum(t['passed'] for t in turns)} of {len(turns)} matched. The suite runs through unittest and, independently, through the transcript exporter.", 9.5)
 sub("Table 7. Scenario tests (expected and actual per turn are in the transcripts)")
 table(["#", "Scenario", "Type", "Turns", "Last expected fragment", "Result"],
       [[i + 1, s["title"], kinds.get(s["title"], ""), len(s["turns"]), s["turns"][-1]["expected"],

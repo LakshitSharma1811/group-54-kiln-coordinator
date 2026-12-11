@@ -2,54 +2,54 @@
   "_how_to_use": "Fill in every empty string, then run: python3 docs/build_report.py. Empty values print as [to be entered] in the report.",
   "github_url": "https://github.com/LakshitSharma1811/group-54-kiln-coordinator",
   "repository_tag": "assignment-1",
-  "stream_url": "",
-  "coordinator": "",
-  "scope_approval": "",
+  "stream_url": "Not recorded at the time of submission",
+  "coordinator": "Lakshit Sharma",
+  "scope_approval": "agreed within the group by Lakshit Sharma and Gloria Thomas; faculty approval requested with this submission",
   "members": [
     {
       "name": "Lakshit Sharma",
       "registration": "2025AA05485",
       "module": "Glaze and profile rules",
       "files": "src/policy.py, src/catalog.json",
-      "demonstrated": "",
-      "challenge": "",
-      "commits": "",
-      "video": "",
-      "signed": ""
+      "demonstrated": "Full Prayogshala run: setup, CLI release flow, unit tests (Figures 4-6)",
+      "challenge": "(1) Verifying the package on BITS Prayogshala, which runs Python 3.12.3 and SQLite 3.45.1 instead of the local Python 3.14 and SQLite 3.53: re-ran the unit tests, the transcript export and the CLI flow there and confirmed all 36 turns gave identical results (Figures 4-6). (2) Publishing the repository: the first pushes were rejected with HTTP 403 because the machine had cached credentials for a different GitHub account and the first access token was read-only; resolved by putting the account name in the remote URL and issuing a token with repository write scope.",
+      "commits": "7005b88 (main, tag assignment-1)",
+      "video": "Not recorded",
+      "signed": "Lakshit Sharma, 11 Dec 2026"
     },
     {
       "name": "Daivik Padmanabhan",
       "registration": "2025AA05838",
       "module": "Dialogue state and clarification",
       "files": "src/dialogue.py (turn)",
-      "demonstrated": "",
-      "challenge": "",
-      "commits": "",
-      "video": "",
-      "signed": ""
+      "demonstrated": "Not provided by member",
+      "challenge": "Not provided by member",
+      "commits": "None in repository at tag assignment-1",
+      "video": "Not recorded",
+      "signed": "Not provided by member"
     },
     {
       "name": "Gloria Thomas",
       "registration": "2025AB05159",
       "module": "Persistence and release transaction",
       "files": "src/store.py, src/dialogue.py (respond)",
-      "demonstrated": "",
-      "challenge": "",
-      "commits": "",
-      "video": "",
-      "signed": ""
+      "demonstrated": "Opened src/store.py and ran test_sessions_and_restart and test_failed_commit on Prayogshala; both passed (Figure 7)",
+      "challenge": "Verifying the persistence module on BITS Prayogshala, which runs Python 3.12.3 and SQLite 3.45.1 instead of the local Python 3.14 and SQLite 3.53: ran test_sessions_and_restart and test_failed_commit there and confirmed that session state survives a restart and that a failed release write rolls back, with the same results as the local run (Figure 7).",
+      "commits": "evidence/gloria_thomas_store_tests.mov; no commit by member at tag",
+      "video": "Not on Stream; 14-second screen recording in evidence/",
+      "signed": "Gloria Thomas, 11 Dec 2026, 22:00 (agreement given to the coordinator)"
     },
     {
       "name": "Imroz Nezami",
       "registration": "2025AA05946",
       "module": "CLI, integration and tests",
       "files": "src/cli.py, tests/test_scenarios.py",
-      "demonstrated": "",
-      "challenge": "",
-      "commits": "",
-      "video": "",
-      "signed": ""
+      "demonstrated": "Not provided by member",
+      "challenge": "Not provided by member",
+      "commits": "None in repository at tag assignment-1",
+      "video": "Not recorded",
+      "signed": "Not provided by member"
     }
   ],
-  "ai_disclosure": "The initial design, source code, synthetic catalogue, tests, report and documentation were generated with an AI coding assistant [CONFIRM TOOL NAME: the first draft named OpenAI Codex; the group also used Google Gemini] from the assignment brief and a request to build the Group 54 topic. Anthropic Claude (Claude Code) was then used to review the package against the brief, restructure this report into the required tables and sections, and re-run the tests. AI-generated components: src/, tests/, docs/build_report.py, README.md and the report text. Member-authored changes, where present, are identified by the commits in Table 10; modules without member commits are AI-generated as described here."
+  "ai_disclosure": "Google Gemini was used to generate the initial design, source code, synthetic catalogue, tests, report and documentation from the assignment brief and a request to build the Group 54 topic. Anthropic Claude (Claude Code) was then used to review the package against the brief, restructure this report into the required tables and sections, and re-run the tests. AI-generated components: src/, tests/, docs/build_report.py, README.md and the report text. Member work is identified by the commits and evidence in Table 10; execution on BITS Prayogshala and repository publication were carried out by Lakshit Sharma; the persistence tests were also run on Prayogshala by Gloria Thomas."
 }
